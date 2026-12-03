@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="درع التعافي" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 18L24 30v20c0 16.5 11.1 31.8 26 36 14.9-4.2 26-19.5 26-36V30L50 18zm-4 44L34 50l4.5-4.5L46 53l15.5-15.5L66 42 46 62z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>نظام التعافي الشخصي — درع ما بعد العمل</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      35% { transform: scale(1.22); opacity: 1; }
+      65% { transform: scale(1.22); opacity: 1; }
+    }
+    .breathe-circle {
+      animation: breathe 14s ease-in-out infinite;
+    }
+    .breathe-paused {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">نظام التعافي الشخصي</h1>
+          <p class="text-xs text-slate-500">خطتك اليومية + درع ما بعد العمل</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="notifHeaderBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm transition" title="إعداد وتجربة الإشعارات">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">التنبيهات</span>
+        </button>
+        <button id="sosHeaderBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-sm shadow-sm transition">
+          <i data-lucide="alert-circle" class="w-4 h-4"></i>
+          <span>طوارئ: موجة رغبة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-4xl mx-auto px-4 pb-2.5 hidden sm:flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-tab="dashboard" class="tab-btn active px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>اليوم والعداد</span>
+      </button>
+      <button type="button" data-tab="sos" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="timer" class="w-4 h-4"></i>
+        <span>مؤقت الـ 15 دقيقة</span>
+      </button>
+      <button type="button" data-tab="environment" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="lock" class="w-4 h-4"></i>
+        <span>تجهيز البيئة</span>
+      </button>
+      <button type="button" data-tab="rules" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>القواعد والثوابت</span>
+      </button>
+      <button type="button" data-tab="log" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>سجل الانتصارات والمحفزات</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-5 pb-24 sm:pb-6 flex-1 space-y-5">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-5">
+      <!-- Persuasive Quote & Explicit Instructions -->
+      <div class="bg-gradient-to-l from-slate-900 to-teal-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-bold text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full">تذكير يومي</span>
+            <p class="text-sm sm:text-base font-extrabold leading-relaxed text-white">
+              أنت لا تترك متعة حقيقية؛ أنت تستعيد تركيزك وطاقتك واحترامك لنفسك من عادة تسرق وقتك وتتركك أضعف بعد كل مرة.
+            </p>
+          </div>
+          <button id="toggleInstructionsBtn" type="button" class="shrink-0 text-xs text-teal-200 hover:text-white underline">إخفاء التعليمات</button>
+        </div>
+
+        <div id="instructionsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/15 text-xs text-slate-100">
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">1. ممنوع الخلوة بالهاتف:</strong> اشحن الهاتف في الصالة ليلاً وفور عودتك من العمل.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">2. أغلق ساعة الخطر بعد العمل:</strong> أول 60 دقيقة للدش والأكل والراحة في مكان مفتوح فقط.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">3. لا تفاوض الرغبة، أجّلها:</strong> اضغط زر الطوارئ، اخرج من الغرفة، واختر بديلاً لـ 15 دقيقة.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">4. اكسر الجلوس الطويل:</strong> تحرك دقيقتين كل 45 دقيقة؛ الملل والانفراد هما الوقود الأول.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">5. احمِ نومك:</strong> نم 7 إلى 8 ساعات ثابتة وأغلق الشاشات قبل النوم بنصف ساعة.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">6. لا جلد ذات عند الزلة:</strong> سجّل المحفز الذي أوقعك، أغلق الثغرة فوراً، وأكمل مسارك.</div>
+        </div>
+      </div>
+      <!-- Streak & Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-teal-100">السلسلة الحالية</span>
+            <i data-lucide="flame" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="streakCount" class="text-4xl font-extrabold">0</span>
+            <span class="text-sm text-teal-100">يوم</span>
+          </div>
+          <p id="streakStatusText" class="text-xs text-teal-100 mt-1">ابدأ بتسجيل يومك الأول اليوم</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">أطول سلسلة</span>
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="bestStreakCount" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm text-slate-500">يوم</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">رقمك القياسي الشخصي</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">موجات تغلبت عليها</span>
+            <i data-lucide="zap" class="w-5 h-5 text-teal-600"></i>
+          </div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="urgesDefeatedCount" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm text-slate-500">موجة</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">كل موجة تمر تقوي مسارك الجديد</p>
+        </div>
+      </div>
+
+      <!-- Daily Actions -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-slate-900 text-base">تسجيل حالة اليوم</h2>
+          <p id="todayDateLabel" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="markCleanBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>تسجيل يوم نظيف</span>
+          </button>
+          <button id="openRelapseModalBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>تسجيل زلة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Analytics Dashboard -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">لوحة قياس التطور اليومي والأسبوعي</h2>
+            <p class="text-xs text-slate-500">تُجدَّد المهام اليومية (درع ما بعد العمل والقواعد) تلقائياً كل يوم جديد مع حفظ سجل تطورك</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-left">
+              <div class="text-[11px] text-slate-500">التزام اليوم</div>
+              <div id="todayOverallPct" class="text-base font-extrabold text-teal-700">0%</div>
+            </div>
+            <div class="text-left">
+              <div class="text-[11px] text-slate-500">متوسط 7 أيام</div>
+              <div id="weeklyAvgPct" class="text-base font-extrabold text-slate-800">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span class="font-semibold text-slate-700">درع ما بعد العمل</span>
+            <span id="dashPostWorkPct" class="font-extrabold text-teal-700">0%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span class="font-semibold text-slate-700">القواعد والثوابت</span>
+            <span id="dashRulesPct" class="font-extrabold text-indigo-700">0%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span class="font-semibold text-slate-700">الطاعة والعبادة</span>
+            <span id="dashWorshipPct" class="font-extrabold text-sky-700">0%</span>
+          </div>
+        </div>
+
+        <div class="relative h-56 w-full">
+          <canvas id="progressChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Personalized Weekly Schedule & Today's Plan -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+              <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">خطة اليوم حسب جدولك الأسبوعي</h2>
+              <p class="text-xs text-slate-500">محسوبة مع وقت الرجوع للبيت (من 30 إلى 60 دقيقة)</p>
+            </div>
+          </div>
+          <span id="todayScheduleBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
+        </div>
+
+        <div id="todayScheduleAdvice" class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm text-indigo-950 leading-relaxed"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs" id="weeklyScheduleGrid"></div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="selectedDayTimelineTitle" class="font-extrabold text-slate-900 text-sm">الخطوات المفصلة لليوم وأوقات الفراغ</h3>
+            <span class="text-[11px] text-slate-500">اضغط على أي يوم في الجدول لعرض خطته بالساعة</span>
+          </div>
+          <div id="dayTimelineSteps" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Post-Work Shield -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">درع ما بعد العمل (أهم 60 دقيقة)</h2>
+              <p class="text-xs text-slate-500">نفّذ هذه الخطوات فور انتهاء دوامك لسد فجوة الإرهاق والقرار</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="postWorkProgressText" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">0 / 5</span>
+            <button id="resetPostWorkBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">تصفير لليوم الجديد</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="postWorkProgressBar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="postWorkList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Daily Worship / Obedience Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">قسم الطاعة والعبادة اليومية</h2>
+              <p class="text-xs text-slate-500">الثبات على الطاعة يملأ القلب سكينة ويُضعف أثر المحفزات</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="worshipProgressText" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">0 / 6</span>
+            <button id="resetWorshipBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">تصفير لليوم الجديد</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="worshipProgressBar" class="h-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <form id="addWorshipForm" class="flex gap-2">
+          <input id="newWorshipInput" type="text" placeholder="أضف ورداً أو طاعة يومية (مثلاً: صدقة، صلة رحم...)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold transition">إضافة</button>
+        </form>
+
+        <div id="worshipList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SOS 15-MIN WAVE TIMER -->
+    <section id="tab-sos" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm text-center space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">
+          <i data-lucide="waves" class="w-4 h-4"></i>
+          <span>الرغبة موجة وتنكسر خلال 15 دقيقة</span>
+        </div>
+
+        <h2 class="text-xl font-extrabold text-slate-900">أنت لست مضطراً للاستسلام الآن — أجّل القرار فقط</h2>
+
+        <!-- Breathing & Countdown -->
+        <div class="py-4 flex flex-col items-center justify-center gap-4">
+          <div id="breatheVisual" class="w-40 h-40 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-white flex flex-col items-center justify-center shadow-lg breathe-circle breathe-paused">
+            <span id="timerDisplay" class="text-3xl font-extrabold tracking-wider" dir="ltr">15:00</span>
+            <span id="breathePrompt" class="text-xs text-teal-100 mt-1">اضغط ابدأ للتنفس</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="startTimerBtn" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>ابدأ المؤقت</span>
+            </button>
+            <button id="pauseTimerBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="pause" class="w-4 h-4"></i>
+              <span>إيقاف مؤقت</span>
+            </button>
+            <button id="resetTimerBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>إعادة</span>
+            </button>
+            <button id="urgeDefeatedBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              <span>نجوت من الموجة!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALT Quick Check -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <h3 class="font-extrabold text-slate-900 text-base">فحص HALT السريع: ما الذي تشعر به حقاً الآن؟</h3>
+        <p class="text-xs text-slate-500">اختر حالتك الحالية لتحصل على تصرف فوري بديل:</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="haltButtons">
+          <button type="button" data-halt="hungry" class="halt-btn p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 text-right transition">
+            <div class="font-bold text-sm text-slate-900">جائع</div>
+            <div class="text-xs text-slate-500">نقص طاقة</div>
+          </button>
+          <button type="button" data-halt="angry" class="halt-btn p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 text-right transition">
+            <div class="font-bold text-sm text-slate-900">متوتر / غاضب</div>
+            <div class="text-xs text-slate-500">ضغط عمل</div>
+          </button>
+          <button type="button" data-halt="lonely" class="halt-btn p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 text-right transition">
+            <div class="font-bold text-sm text-slate-900">وحيد / ملل</div>
+            <div class="text-xs text-slate-500">فراغ</div>
+          </button>
+          <button type="button" data-halt="tired" class="halt-btn p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50 text-right transition">
+            <div class="font-bold text-sm text-slate-900">متعب جداً</div>
+            <div class="text-xs text-slate-500">إرهاق</div>
+          </button>
+        </div>
+        <div id="haltAdviceBox" class="hidden p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-900"></div>
+      </div>
+
+      <!-- Quick Replacement Picker -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base">نشاط بديل فوري</h3>
+            <p class="text-xs text-slate-500">اختر بديلاً عشوائياً أو أضف أنشطتك المفضلة</p>
+          </div>
+          <button id="pickRandomAltBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>اقترح لي نشاطاً الآن</span>
+          </button>
+        </div>
+
+        <div id="selectedAltBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-sm"></div>
+
+        <form id="addAltForm" class="flex gap-2">
+          <input id="newAltInput" type="text" placeholder="أضف نشاطاً بديلاً (مثلاً: المشي 15 دقيقة، قراءة صفحة...)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">إضافة</button>
+        </form>
+
+        <ul id="altList" class="flex flex-wrap gap-2"></ul>
+
+        <div class="pt-3 border-t border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-800 text-sm">أمثلة لأنشطة عامة يمكنك ممارستها يومياً</h4>
+            <span class="text-xs text-slate-500">اضغط على أي نشاط لاختياره فوراً</span>
+          </div>
+          <div id="generalActivitiesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ENVIRONMENT CHECKLIST -->
+    <section id="tab-environment" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">تجهيز البيئة الرقمية واليومية</h2>
+            <p class="text-xs text-slate-500">خطوات الحماية الدائمة التي تقلل احتمالية تعرضك للمحفزات</p>
+          </div>
+          <span id="envProgressText" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">0 / 0</span>
+        </div>
+
+        <form id="addEnvForm" class="flex gap-2">
+          <input id="newEnvInput" type="text" placeholder="أضف إجراء حماية خاصاً بك..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">إضافة</button>
+        </form>
+
+        <div id="envList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3B: DAILY RULES & CONSTANTS -->
+    <section id="tab-rules" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">الثوابت والقواعد اليومية</h2>
+            <p class="text-xs text-slate-500">قواعد ثابتة للنوم والأكل والجلوس تحمي طاقتك وتمنع بيئة الانتكاس</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="rulesProgressText" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">0 / 0</span>
+            <button id="resetRulesBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">تصفير لليوم الجديد</button>
+          </div>
+        </div>
+
+        <!-- Core Constants Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
+              <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i>
+              <span>مدة النوم الثابتة</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="sleepHoursInput" type="number" min="5" max="11" step="0.5" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+              <span class="text-xs text-slate-600">ساعات يومياً</span>
+            </div>
+            <p class="text-xs text-slate-500">قلة النوم تضعف ضبط النفس فوراً</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
+              <i data-lucide="utensils" class="w-4 h-4 text-emerald-600"></i>
+              <span>قاعدة الأكل والماء</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="waterLitersInput" type="number" min="1" max="5" step="0.5" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+              <span class="text-xs text-slate-600">لتر ماء + 3 وجبات</span>
+            </div>
+            <p class="text-xs text-slate-500">لا تبقَ جائعاً خاصة بعد العمل</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
+              <i data-lucide="armchair" class="w-4 h-4 text-amber-600"></i>
+              <span>حد الجلوس المتواصل</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="maxSitMinsInput" type="number" min="15" max="120" step="15" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+              <span class="text-xs text-slate-600">دقيقة ثم تحرك</span>
+            </div>
+            <p class="text-xs text-slate-500">ممنوع الجلوس وحيداً بغرفة مغلقة</p>
+          </div>
+        </div>
+
+        <!-- Daily Rules Checklist -->
+        <form id="addRuleForm" class="flex gap-2">
+          <input id="newRuleInput" type="text" placeholder="أضف قاعدة أو ثابتاً شخصياً جديداً..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">إضافة</button>
+        </form>
+
+        <div id="rulesList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Smart Catchy Notifications Settings -->
+      <div id="notifSettingsCard" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">الإشعارات الذكية والتنبيهات الجذابة</h3>
+              <p class="text-xs text-slate-500">رسائل تنبيه محفزة في أوقات الخطر (بعد العمل، الجلوس الطويل، وقبل النوم)</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="enableBrowserNotifBtn" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notifPermLabel">تفعيل إشعارات الجهاز</span>
+            </button>
+            <button id="testCatchyNotifBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>جرّب إشعاراً الآن</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700">تنبيه درع ما بعد العمل</label>
+            <input id="postWorkTimeInput" type="time" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+            <p class="text-[11px] text-slate-500">ينبهك فور انتهاء دوامك</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700">تنبيه النوم وإخراج الهاتف</label>
+            <input id="bedTimeInput" type="time" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
+            <p class="text-[11px] text-slate-500">ينبهك قبل النوم بـ 30 دقيقة</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold text-slate-700">صوت تنبيه لطيف</span>
+              <input id="notifSoundToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold text-slate-700">تنبيه الجلوس الطويل</span>
+              <input id="sitReminderToggle" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOG -->
+    <section id="tab-log" class="tab-panel hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">سجل المحفزات والانتصارات</h2>
+            <p class="text-xs text-slate-500">توثيق لحظات الضعف والانتصار يكشف لك أنماطك الحقيقية</p>
+          </div>
+          <button id="clearLogBtn" type="button" class="text-xs text-rose-600 hover:underline">مسح السجل</button>
+        </div>
+
+        <div id="logList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40 px-1 py-1.5 flex items-center justify-around shadow-lg">
+    <button type="button" data-tab="dashboard" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-teal-700 font-bold text-[10px]">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span>اليوم</span>
+    </button>
+    <button type="button" data-tab="sos" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="timer" class="w-5 h-5"></i>
+      <span>الطوارئ</span>
+    </button>
+    <button type="button" data-tab="rules" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="compass" class="w-5 h-5"></i>
+      <span>الثوابت</span>
+    </button>
+    <button type="button" data-tab="environment" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="lock" class="w-5 h-5"></i>
+      <span>البيئة</span>
+    </button>
+    <button type="button" data-tab="log" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span>السجل</span>
+    </button>
+  </nav>
+
+  <!-- Catchy In-App Notification Card -->
+  <div id="catchyNotifBanner" class="fixed top-4 left-1/2 -translate-x-1/2 max-w-md w-[92%] bg-gradient-to-l from-slate-900 via-teal-950 to-slate-900 text-white rounded-2xl p-4 shadow-2xl border border-teal-500/40 hidden z-50 transition-all">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div id="catchyNotifTitle" class="font-extrabold text-sm text-amber-300"></div>
+        <p id="catchyNotifBody" class="text-xs text-slate-100 mt-1 leading-relaxed"></p>
+      </div>
+      <button id="closeCatchyNotifBtn" type="button" class="text-slate-400 hover:text-white text-lg leading-none px-1">×</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg hidden z-50"></div>
+
+  <!-- Relapse Log Modal -->
+  <div id="relapseModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 text-base">تسجيل زلة والتعلم منها</h3>
+        <button id="closeRelapseModalBtn" type="button" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">الزلة لا تلغي ما بنيته. حدد السبب الرئيسي لتغلق هذه الثغرة في المرة القادمة:</p>
+      <form id="relapseForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المحفز الرئيسي</label>
+          <select id="relapseTriggerSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="إرهاق ما بعد العمل">إرهاق ما بعد العمل</option>
+            <option value="خلوة بالهاتف في السرير">خلوة بالهاتف في السرير</option>
+            <option value="ملل وفراغ">ملل وفراغ</option>
+            <option value="توتر أو غضب">توتر أو غضب</option>
+            <option value="تصفح وسائل التواصل الاجتماعي">تصفح وسائل التواصل الاجتماعي</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">كيف سأتجنبها غداً؟ (اختياري)</label>
+          <input id="relapseNoteInput" type="text" placeholder="مثلاً: سأترك الهاتف في الصالة فور دخولي" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelRelapseBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">إلغاء</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">حفظ وإعادة الانطلاق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'recovery_app_state_v1';
+
+    const DEFAULT_STATE = {
+      streak: 0,
+      bestStreak: 0,
+      urgesDefeated: 0,
+      lastCleanDate: null,
+      activeDate: null,
+      dailyHistory: {},
+      postWorkSteps: [
+        { id: 'pw1', text: 'كتابة مهمة واحدة للبيت قبل مغادرة العمل', done: false },
+        { id: 'pw2', text: 'وضع الهاتف في الصالة فور دخول المنزل (عدم إدخاله الغرفة)', done: false },
+        { id: 'pw3', text: 'دش دافئ أو بارد + وجبة مشبعة وشرب ماء', done: false },
+        { id: 'pw4', text: '30–45 دقيقة راحة مقصودة (نوم قصير، مشي، أو بودكاست بالصالة)', done: false },
+        { id: 'pw5', text: 'التواصل مع صديق أو الخروج 15 دقيقة إذا اشتد الضغط', done: false }
+      ],
+      envItems: [
+        { id: 'env1', text: 'تفعيل حجب المواقع عبر DNS (مثل 1.1.1.3 أو CleanBrowsing)', done: false },
+        { id: 'env2', text: 'تنظيف حسابات التواصل من أي محتوى مثير', done: false },
+        { id: 'env3', text: 'تفعيل البحث الآمن SafeSearch في المتصفح', done: false },
+        { id: 'env4', text: 'شحن الهاتف خارج غرفة النوم ليلاً', done: false }
+      ],
+      alternatives: [
+        '20 تمرين ضغط أو مشي سريع 10 دقائق',
+        'دش بارد أو غسل الوجه بالماء البارد',
+        'الاتصال بصديق أو الجلوس مع العائلة',
+        'الخروج لشرب قهوة أو مشوار قصير',
+        'ترك الهاتف في غرفة أخرى وقراءة 5 صفحات'
+      ],
+      ruleTargets: {
+        sleepHours: 7.5,
+        waterLiters: 2.5,
+        maxSitMins: 45
+      },
+      notifSettings: {
+        postWorkTime: '16:00',
+        bedTime: '22:30',
+        soundEnabled: true,
+        sitReminderEnabled: true,
+        lastFired: {}
+      },
+      worshipItems: [
+        { id: 'w1', text: 'صلاة الفجر في وقتها', done: false },
+        { id: 'w2', text: 'الصلوات الخمس في أوقاتها (الظهر، العصر، المغرب، العشاء)', done: false },
+        { id: 'w3', text: 'أذكار الصباح والمساء', done: false },
+        { id: 'w4', text: 'ورد القرآن اليومي (ولو صفحة واحدة بتدبر)', done: false },
+        { id: 'w5', text: 'ركعتا الوتر والاستغفار قبل النوم', done: false },
+        { id: 'w6', text: 'غض البصر ومجاهدة النفس عند أي محفز', done: false }
+      ],
+      rules: [
+        { id: 'r1', category: 'النوم', text: 'النوم 7 إلى 8 ساعات يومياً في موعد ثابت دون سهر عشوائي', done: false },
+        { id: 'r2', category: 'النوم', text: 'إغلاق الشاشات قبل النوم بـ 30 دقيقة وترك الهاتف خارج الغرفة', done: false },
+        { id: 'r3', category: 'الأكل', text: 'تناول وجبة مشبعة فور العودة من العمل وتجنب السكريات والمنبهات ليلاً', done: false },
+        { id: 'r4', category: 'الأكل', text: 'شرب الماء بانتظام طوال اليوم لمنع الخمول والجوع الكاذب', done: false },
+        { id: 'r5', category: 'الجلوس', text: 'القيام والحركة لمدة دقيقتين كل 45 دقيقة من الجلوس المتواصل', done: false },
+        { id: 'r6', category: 'الجلوس', text: 'ممنوع الجلوس وحيداً في غرفة مغلقة مع الهاتف أو اللابتوب — اجلس في الصالة', done: false }
+      ],
+      logs: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatArabicDate(date = new Date()) {
+      try {
+        return date.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      } catch (e) {
+        return getTodayStr();
+      }
+    }
+
+    // Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600');
+      });
+      const targetPanel = document.getElementById('tab-' + tabName);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        targetBtn.classList.remove('text-slate-600');
+      }
+      document.querySelectorAll('.mobile-tab-btn').forEach(mb => {
+        if (mb.dataset.tab === tabName) {
+          mb.classList.add('text-teal-700', 'font-bold');
+          mb.classList.remove('text-slate-500', 'font-semibold');
+        } else {
+          mb.classList.remove('text-teal-700', 'font-bold');
+          mb.classList.add('text-slate-500', 'font-semibold');
+        }
+      });
+    }
+
+    document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('sosHeaderBtn').addEventListener('click', () => {
+      switchTab('sos');
+      startWaveTimer();
+    });
+
+    const GENERAL_ACTIVITIES = [
+      {
+        category: 'حركية ورياضية',
+        color: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        items: [
+          'المشي السريع 20 دقيقة في الهواء الطلق',
+          'تمارين ضغط وعقلة وبطن في البيت (15 دقيقة)',
+          'الجري أو الهرولة أو ركوب الدراجة',
+          'الذهاب إلى الجيم أو السباحة أو لعب كرة قدم',
+          'تمارين إطالة وتنفس لفك شد الرقبة والظهر',
+          'نط الحبل أو صعود الدرج لمدة 10 دقائق'
+        ]
+      },
+      {
+        category: 'ذهنية وتطويرية',
+        color: 'bg-indigo-50 border-indigo-200 text-indigo-900',
+        items: [
+          'قراءة 10 صفحات من كتاب ورقي',
+          'تعلم لغة جديدة أو مهارة مهنية لمدة 25 دقيقة',
+          'تدوين أفكارك وأهداف الأسبوع في دفتر ورقي',
+          'حل ألغاز أو سودوكو أو لعب الشطرنج',
+          'مراجعة خطة عملك أو ميزانيتك الشهرية',
+          'الاستماع لدرس أو بودكاست معرفي أثناء المشي'
+        ]
+      },
+      {
+        category: 'اجتماعية وخارج البيت',
+        color: 'bg-amber-50 border-amber-200 text-amber-900',
+        items: [
+          'الجلوس مع العائلة أو الأهل بدون هاتف',
+          'الاتصال بصديق أو قريب للاطمئنان عليه',
+          'الذهاب لمقهى للعمل أو القراءة وسط الناس',
+          'التمشية في حديقة أو كورنيش أو مكان مفتوح',
+          'قضاء مشوار أو شراء طلبات البيت سيراً',
+          'المشاركة في نشاط تطوعي أو خدمة شخص محتاج'
+        ]
+      },
+      {
+        category: 'روحية وهدوء نفسي',
+        color: 'bg-sky-50 border-sky-200 text-sky-900',
+        items: [
+          'الصلاة في وقتها أو في المسجد',
+          'قراءة ورد يومي من القرآن أو الأذكار',
+          'جلسة تأمل وتنفس عميق لمدة 10 دقائق بدون شاشات',
+          'كتابة 3 نعم تشعر بالامتنان لها اليوم',
+          'الجلوس في شرفة أو مكان هادئ ومراقبة السماء'
+        ]
+      },
+      {
+        category: 'منزلية وإنتاجية',
+        color: 'bg-orange-50 border-orange-200 text-orange-900',
+        items: [
+          'ترتيب الغرفة والمكتب وإخراج الفوضى',
+          'غسل الأطباق أو ترتيب الملابس والأدراج',
+          'تحضير وجبة صحية متكاملة بنفسك',
+          'تجهيز ملابس وأغراض العمل لليوم التالي',
+          'صيانة شيء بسيط معطل في المنزل'
+        ]
+      },
+      {
+        category: 'إبداعية وهوايات',
+        color: 'bg-purple-50 border-purple-200 text-purple-900',
+        items: [
+          'الرسم أو التلوين أو الخط العربي',
+          'التصوير الفوتوغرافي في الخارج',
+          'الكتابة الإبداعية أو كتابة اليوميات',
+          'العناية بالنباتات المنزلية أو الزراعة',
+          'تجربة وصفة طعام أو مشروب جديد'
+        ]
+      },
+      {
+        category: 'راحة وصحة بدون شاشات',
+        color: 'bg-teal-50 border-teal-200 text-teal-900',
+        items: [
+          'أخذ دش دافئ أو بارد لتجديد النشاط',
+          'شرب كوبين ماء وتناول فاكهة أو مكسرات',
+          'قيلولة قصيرة من 20 دقيقة بضبط منبه',
+          'الاستماع لمحتوى صوتي مفيد وأنت مغمض العينين',
+          'النوم مبكراً وترك الهاتف خارج الغرفة'
+        ]
+      }
+    ];
+
+    function getDayMetrics() {
+      const pwTotal = state.postWorkSteps.length;
+      const pwDone = state.postWorkSteps.filter(s => s.done).length;
+      const pwPct = pwTotal > 0 ? Math.round((pwDone / pwTotal) * 100) : 0;
+
+      const rList = state.rules || [];
+      const rTotal = rList.length;
+      const rDone = rList.filter(r => r.done).length;
+      const rPct = rTotal > 0 ? Math.round((rDone / rTotal) * 100) : 0;
+
+      const wList = state.worshipItems || DEFAULT_STATE.worshipItems;
+      const wTotal = wList.length;
+      const wDone = wList.filter(w => w.done).length;
+      const wPct = wTotal > 0 ? Math.round((wDone / wTotal) * 100) : 0;
+
+      const overallPct = Math.round((pwPct + rPct + wPct) / 3);
+      return { pwPct, rPct, wPct, overallPct };
+    }
+
+    function syncTodayHistory() {
+      const today = getTodayStr();
+      if (!state.dailyHistory) state.dailyHistory = {};
+      const { pwPct, rPct, overallPct } = getDayMetrics();
+      state.dailyHistory[today] = {
+        clean: state.lastCleanDate === today,
+        postWorkPct: pwPct,
+        rulesPct: rPct,
+        overallPct
+      };
+    }
+
+    function checkDailyRollover() {
+      const today = getTodayStr();
+      if (!state.activeDate) {
+        state.activeDate = today;
+        syncTodayHistory();
+        saveState();
+        return;
+      }
+      if (state.activeDate !== today) {
+        // Save previous active day before resetting daily tasks
+        if (!state.dailyHistory) state.dailyHistory = {};
+        const prevMetrics = getDayMetrics();
+        state.dailyHistory[state.activeDate] = {
+          clean: state.lastCleanDate === state.activeDate,
+          postWorkPct: prevMetrics.pwPct,
+          rulesPct: prevMetrics.rPct,
+          overallPct: prevMetrics.overallPct
+        };
+        // Auto-reset daily tasks for the new day
+        state.postWorkSteps.forEach(s => s.done = false);
+        if (state.rules) state.rules.forEach(r => r.done = false);
+        if (state.worshipItems) state.worshipItems.forEach(w => w.done = false);
+        state.activeDate = today;
+        syncTodayHistory();
+        saveState();
+      }
+    }
+
+    let progressChartInstance = null;
+
+    function renderProgressDashboard() {
+      syncTodayHistory();
+      const { pwPct, rPct, wPct, overallPct } = getDayMetrics();
+      document.getElementById('todayOverallPct').textContent = overallPct + '%';
+      document.getElementById('dashPostWorkPct').textContent = pwPct + '%';
+      document.getElementById('dashRulesPct').textContent = rPct + '%';
+      document.getElementById('dashWorshipPct').textContent = wPct + '%';
+
+      const labels = [];
+      const values = [];
+      const bgColors = [];
+      let sum = 0;
+
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const dayLabel = i === 0 ? 'اليوم' : d.toLocaleDateString('ar-EG', { weekday: 'short' });
+        const rec = (state.dailyHistory && state.dailyHistory[key]) ? state.dailyHistory[key] : null;
+        const val = rec ? rec.overallPct : 0;
+        labels.push(dayLabel);
+        values.push(val);
+        sum += val;
+        bgColors.push(rec && rec.clean ? '#0f766e' : '#0ea5e9');
+      }
+
+      document.getElementById('weeklyAvgPct').textContent = Math.round(sum / 7) + '%';
+
+      const canvas = document.getElementById('progressChart');
+      if (canvas && window.Chart) {
+        if (progressChartInstance) {
+          progressChartInstance.destroy();
+        }
+        progressChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'نسبة الالتزام اليومي (%)',
+              data: values,
+              backgroundColor: bgColors,
+              borderRadius: 8,
+              maxBarThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `الالتزام: ${ctx.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => v + '%' }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderGeneralActivities() {
+      const grid = document.getElementById('generalActivitiesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      GENERAL_ACTIVITIES.forEach(group => {
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-xl border ${group.color} space-y-2`;
+        const buttonsHtml = group.items.map(item =>
+          `<button type="button" data-pick-activity="${item}" class="w-full text-right text-xs px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white font-semibold transition flex items-center justify-between gap-2">
+            <span>${item}</span>
+            <span class="text-[10px] opacity-60">اختيار</span>
+          </button>`
+        ).join('');
+        card.innerHTML = `<div class="font-extrabold text-xs">${group.category}</div><div class="space-y-1.5">${buttonsHtml}</div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Render Dashboard
+    function renderDashboard() {
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('bestStreakCount').textContent = state.bestStreak;
+      document.getElementById('urgesDefeatedCount').textContent = state.urgesDefeated;
+      document.getElementById('todayDateLabel').textContent = formatArabicDate();
+
+      const today = getTodayStr();
+      const markBtn = document.getElementById('markCleanBtn');
+      const statusText = document.getElementById('streakStatusText');
+
+      if (state.lastCleanDate === today) {
+        markBtn.disabled = true;
+        markBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        markBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>تم تسجيل اليوم بنجاح</span>';
+        statusText.textContent = 'أحسنت! يومك اليوم محسوب في السلسلة';
+      } else {
+        markBtn.disabled = false;
+        markBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        markBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>تسجيل يوم نظيف</span>';
+        statusText.textContent = state.streak > 0 ? 'استمر، أنت تبني مساراً جديداً' : 'ابدأ بتسجيل يومك الأول اليوم';
+      }
+
+      // Post-work list
+      const pwList = document.getElementById('postWorkList');
+      pwList.innerHTML = '';
+      let doneCount = 0;
+      state.postWorkSteps.forEach(step => {
+        if (step.done) doneCount++;
+        const row = document.createElement('label');
+        row.className = `flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${step.done ? 'bg-teal-50/70 border-teal-200' : 'bg-slate-50 border-slate-200 hover:border-teal-400'}`;
+        row.innerHTML = `
+          <input type="checkbox" ${step.done ? 'checked' : ''} data-pw-id="${step.id}" class="mt-1 w-4 h-4 accent-teal-700 rounded" />
+          <span class="text-sm ${step.done ? 'line-through text-slate-500' : 'text-slate-800 font-semibold'}">${step.text}</span>
+        `;
+        pwList.appendChild(row);
+      });
+
+      const total = state.postWorkSteps.length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById('postWorkProgressText').textContent = `${doneCount} / ${total}`;
+      document.getElementById('postWorkProgressBar').style.width = `${pct}%`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('postWorkList').addEventListener('change', (e) => {
+      const id = e.target.dataset.pwId;
+      if (!id) return;
+      const item = state.postWorkSteps.find(s => s.id === id);
+      if (item) {
+        item.done = e.target.checked;
+        saveState();
+        renderDashboard();
+      renderWorship();
+      renderWeeklySchedule();
+        renderProgressDashboard();
+        if (state.postWorkSteps.every(s => s.done)) {
+          showToast('ممتاز! أتممت درع ما بعد العمل بالكامل اليوم');
+        }
+      }
+    });
+
+    document.getElementById('resetPostWorkBtn').addEventListener('click', () => {
+      state.postWorkSteps.forEach(s => s.done = false);
+      saveState();
+      renderDashboard();
+      showToast('تم تصفير خطوات ما بعد العمل لليوم الجديد');
+    });
+
+    document.getElementById('markCleanBtn').addEventListener('click', () => {
+      const today = getTodayStr();
+      if (state.lastCleanDate === today) return;
+      state.streak += 1;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      state.lastCleanDate = today;
+      state.logs.unshift({
+        id: Date.now().toString(),
+        type: 'clean',
+        title: `يوم نظيف رقم ${state.streak}`,
+        detail: 'تم الالتزام وإتمام اليوم بنجاح',
+        time: formatArabicDate()
+      });
+      saveState();
+      renderAll();
+      showToast('عاش! تم تسجيل يوم نظيف جديد');
+    });
+
+    // Relapse Modal
+    const relapseModal = document.getElementById('relapseModal');
+    function openRelapseModal() {
+      relapseModal.classList.remove('hidden');
+      relapseModal.classList.add('flex');
+    }
+    function closeRelapseModal() {
+      relapseModal.classList.add('hidden');
+      relapseModal.classList.remove('flex');
+    }
+
+    document.getElementById('openRelapseModalBtn').addEventListener('click', openRelapseModal);
+    document.getElementById('closeRelapseModalBtn').addEventListener('click', closeRelapseModal);
+    document.getElementById('cancelRelapseBtn').addEventListener('click', closeRelapseModal);
+
+    document.getElementById('relapseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const trigger = document.getElementById('relapseTriggerSelect').value;
+      const note = document.getElementById('relapseNoteInput').value.trim();
+      state.streak = 0;
+      state.lastCleanDate = null;
+      state.logs.unshift({
+        id: Date.now().toString(),
+        type: 'relapse',
+        title: `زلة — المحفز: ${trigger}`,
+        detail: note || 'تم تسجيل الدرس المستفاد والعودة للمسار',
+        time: formatArabicDate()
+      });
+      document.getElementById('relapseNoteInput').value = '';
+      saveState();
+      closeRelapseModal();
+      renderAll();
+      showToast('لا تستسلم للشعور بالذنب — أغلقت الثغرة وبدأت من جديد');
+    });
+
+    // SOS Timer (15 minutes)
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startWaveTimer() {
+      if (timerInterval) return;
+      const circle = document.getElementById('breatheVisual');
+      const prompt = document.getElementById('breathePrompt');
+      circle.classList.remove('breathe-paused');
+      prompt.textContent = 'تنفس بعمق وببطء...';
+
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseWaveTimer();
+          prompt.textContent = 'انتهت الـ 15 دقيقة!';
+          showToast('رائع! لقد صمدت حتى انكسرت موجة الرغبة');
+        }
+      }, 1000);
+    }
+
+    function pauseWaveTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('breatheVisual').classList.add('breathe-paused');
+      document.getElementById('breathePrompt').textContent = 'متوقف مؤقتاً';
+    }
+
+    function resetWaveTimer() {
+      pauseWaveTimer();
+      timerSeconds = 15 * 60;
+      updateTimerDisplay();
+      document.getElementById('breathePrompt').textContent = 'اضغط ابدأ للتنفس';
+    }
+
+    document.getElementById('startTimerBtn').addEventListener('click', startWaveTimer);
+    document.getElementById('pauseTimerBtn').addEventListener('click', pauseWaveTimer);
+    document.getElementById('resetTimerBtn').addEventListener('click', resetWaveTimer);
+
+    document.getElementById('urgeDefeatedBtn').addEventListener('click', () => {
+      pauseWaveTimer();
+      timerSeconds = 15 * 60;
+      updateTimerDisplay();
+      state.urgesDefeated += 1;
+      state.logs.unshift({
+        id: Date.now().toString(),
+        type: 'victory',
+        title: 'انتصار على موجة رغبة',
+        detail: 'استخدمت قاعدة التأجيل وتجاوزت اللحظة بنجاح',
+        time: formatArabicDate()
+      });
+      saveState();
+      renderAll();
+      showToast('بطل! أُضيف انتصار جديد إلى رصيدك');
+    });
+
+    // HALT Advice
+    const HALT_ADVICE = {
+      hungry: 'توقف فوراً وتناول وجبة حقيقية أو فاكهة واشرب كوبين من الماء. الجوع يخفض ضبط النفس بشكل مباشر.',
+      angry: 'الضغط النفسي يطلب تنفيساً سريعاً. اكتب ما يضايقك في ورقة، أو مارس 20 تمرين ضغط أو مشياً سريعاً لتفريغ التوتر.',
+      lonely: 'الوحدة والملل هما الوقود الأسهل للعادة. اخرج من الغرفة المغلقة، اتصل بصديق، أو اجلس في مكان فيه ناس.',
+      tired: 'أنت لا تريد الإباحية، أنت تريد الراحة! ضع الهاتف خارج الغرفة، خذ دشاً دافئاً ونم 20 دقيقة أو نم مبكراً.'
+    };
+
+    document.getElementById('haltButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.halt-btn');
+      if (!btn) return;
+      const key = btn.dataset.halt;
+      const box = document.getElementById('haltAdviceBox');
+      box.textContent = HALT_ADVICE[key] || '';
+      box.classList.remove('hidden');
+    });
+
+    // Alternatives
+    function renderAlternatives() {
+      const list = document.getElementById('altList');
+      list.innerHTML = '';
+      state.alternatives.forEach((alt, idx) => {
+        const li = document.createElement('li');
+        li.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold';
+        li.innerHTML = `
+          <span>${alt}</span>
+          <button type="button" data-del-alt="${idx}" class="text-slate-400 hover:text-rose-600" title="حذف">×</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('pickRandomAltBtn').addEventListener('click', () => {
+      if (state.alternatives.length === 0) return;
+      const pick = state.alternatives[Math.floor(Math.random() * state.alternatives.length)];
+      const banner = document.getElementById('selectedAltBanner');
+      banner.textContent = 'نفّذ هذا الآن: ' + pick;
+      banner.classList.remove('hidden');
+    });
+
+    document.getElementById('addAltForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newAltInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.alternatives.push(val);
+      input.value = '';
+      saveState();
+      renderAlternatives();
+    });
+
+    document.getElementById('altList').addEventListener('click', (e) => {
+      const idx = e.target.dataset.delAlt;
+      if (idx === undefined) return;
+      state.alternatives.splice(Number(idx), 1);
+      saveState();
+      renderAlternatives();
+    });
+
+    // Environment Checklist
+    function renderEnvironment() {
+      const list = document.getElementById('envList');
+      list.innerHTML = '';
+      let done = 0;
+      state.envItems.forEach((item, idx) => {
+        if (item.done) done++;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border ${item.done ? 'bg-teal-50/70 border-teal-200' : 'bg-slate-50 border-slate-200'}`;
+        row.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${item.done ? 'checked' : ''} data-env-idx="${idx}" class="w-4 h-4 accent-teal-700 rounded" />
+            <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-800 font-semibold'}">${item.text}</span>
+          </label>
+          <button type="button" data-del-env="${idx}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1">حذف</button>
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById('envProgressText').textContent = `${done} / ${state.envItems.length}`;
+    }
+
+    document.getElementById('envList').addEventListener('change', (e) => {
+      const idx = e.target.dataset.envIdx;
+      if (idx === undefined) return;
+      state.envItems[Number(idx)].done = e.target.checked;
+      saveState();
+      renderEnvironment();
+    });
+
+    document.getElementById('envList').addEventListener('click', (e) => {
+      const idx = e.target.dataset.delEnv;
+      if (idx === undefined) return;
+      state.envItems.splice(Number(idx), 1);
+      saveState();
+      renderEnvironment();
+    });
+
+    document.getElementById('addEnvForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newEnvInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.envItems.push({ id: 'env_' + Date.now(), text: val, done: false });
+      input.value = '';
+      saveState();
+      renderEnvironment();
+    });
+
+    // Logs
+    function renderLogs() {
+      const list = document.getElementById('logList');
+      list.innerHTML = '';
+      if (state.logs.length === 0) {
+        list.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">لا توجد سجلات بعد. ابدأ بتسجيل يوم نظيف أو التغلب على موجة رغبة.</p>';
+        return;
+      }
+      state.logs.forEach(entry => {
+        const badgeClass = entry.type === 'relapse'
+          ? 'bg-rose-50 border-rose-200 text-rose-900'
+          : entry.type === 'victory'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : 'bg-teal-50 border-teal-200 text-teal-900';
+        const div = document.createElement('div');
+        div.className = `p-3.5 rounded-xl border ${badgeClass}`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">${entry.title}</span>
+            <span class="text-xs opacity-75">${entry.time}</span>
+          </div>
+          <p class="text-xs mt-1 opacity-90">${entry.detail}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById('clearLogBtn').addEventListener('click', () => {
+      state.logs = [];
+      saveState();
+      renderLogs();
+      showToast('تم مسح السجل');
+    });
+
+    // Rules & Constants
+    function renderRules() {
+      const targets = state.ruleTargets || DEFAULT_STATE.ruleTargets;
+      document.getElementById('sleepHoursInput').value = targets.sleepHours;
+      document.getElementById('waterLitersInput').value = targets.waterLiters;
+      document.getElementById('maxSitMinsInput').value = targets.maxSitMins;
+
+      const list = document.getElementById('rulesList');
+      list.innerHTML = '';
+      let done = 0;
+      (state.rules || []).forEach((rule, idx) => {
+        if (rule.done) done++;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border ${rule.done ? 'bg-teal-50/70 border-teal-200' : 'bg-slate-50 border-slate-200'}`;
+        row.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${rule.done ? 'checked' : ''} data-rule-idx="${idx}" class="w-4 h-4 accent-teal-700 rounded" />
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${rule.category || 'قاعدة'}</span>
+              <span class="text-sm ${rule.done ? 'line-through text-slate-500' : 'text-slate-800 font-semibold'}">${rule.text}</span>
+            </div>
+          </label>
+          <button type="button" data-del-rule="${idx}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1">حذف</button>
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById('rulesProgressText').textContent = `${done} / ${(state.rules || []).length}`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    ['sleepHoursInput', 'waterLitersInput', 'maxSitMinsInput'].forEach(id => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        if (!state.ruleTargets) state.ruleTargets = { ...DEFAULT_STATE.ruleTargets };
+        const val = parseFloat(e.target.value);
+        if (isNaN(val)) return;
+        if (id === 'sleepHoursInput') state.ruleTargets.sleepHours = val;
+        if (id === 'waterLitersInput') state.ruleTargets.waterLiters = val;
+        if (id === 'maxSitMinsInput') state.ruleTargets.maxSitMins = val;
+        saveState();
+        showToast('تم حفظ الثابت الجديد');
+      });
+    });
+
+    document.getElementById('rulesList').addEventListener('change', (e) => {
+      const idx = e.target.dataset.ruleIdx;
+      if (idx === undefined) return;
+      state.rules[Number(idx)].done = e.target.checked;
+      saveState();
+      renderRules();
+      renderProgressDashboard();
+    });
+
+    document.getElementById('rulesList').addEventListener('click', (e) => {
+      const idx = e.target.dataset.delRule;
+      if (idx === undefined) return;
+      state.rules.splice(Number(idx), 1);
+      saveState();
+      renderRules();
+    });
+
+    document.getElementById('addRuleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newRuleInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.rules.push({ id: 'r_' + Date.now(), category: 'شخصي', text: val, done: false });
+      input.value = '';
+      saveState();
+      renderRules();
+    });
+
+    document.getElementById('resetRulesBtn').addEventListener('click', () => {
+      state.rules.forEach(r => r.done = false);
+      saveState();
+      renderRules();
+      showToast('تم تصفير التزام القواعد لليوم الجديد');
+    });
+
+    document.getElementById('generalActivitiesGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-activity]');
+      if (!btn) return;
+      const activity = btn.dataset.pickActivity;
+      const banner = document.getElementById('selectedAltBanner');
+      banner.textContent = 'نفّذ هذا الآن: ' + activity;
+      banner.classList.remove('hidden');
+      showToast('تم اختيار النشاط — ابدأ به الآن!');
+    });
+
+    // Catchy Notifications Engine
+    const CATCHY_NOTIFICATIONS = [
+      {
+        title: 'درع ما بعد العمل مفعّل الآن!',
+        body: 'أصعب 60 دقيقة بدأت — ضع الهاتف في الصالة فور دخولك، دش سريع ووجبة مشبعة تكسر موجة التعب.'
+      },
+      {
+        title: 'تنبيه التحرك — اكسر الملل!',
+        body: 'جلوسك الطويل يفتح باب الشاشة. قُم الآن دقيقتين، اشرب كوب ماء، وغيّر مكانك.'
+      },
+      {
+        title: 'حماية الغد تبدأ الليلة!',
+        body: 'نومك الكافي هو وقود إرادتك. أخرج الهاتف من غرفة النوم الآن وامنح دماغك راحة حقيقية.'
+      },
+      {
+        title: 'تذكير القوة: أنت تبني مساراً جديداً',
+        body: 'كل مرة تتجاهل فيها الرغبة لمدة 15 دقيقة، تضعف العادة القديمة وتقوى سيطرتك على يومك.'
+      },
+      {
+        title: 'فحص سريع: هل هو جوع أم تعب؟',
+        body: 'لا تخلط بين الإرهاق والرغبة. إذا كنت متعباً، كُل جيداً أو نم 20 دقيقة بدلاً من الشاشة.'
+      }
+    ];
+
+    let catchyBannerTimer = null;
+
+    function playCatchyChime() {
+      const settings = state.notifSettings || DEFAULT_STATE.notifSettings;
+      if (!settings.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.08, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.36);
+        });
+      } catch (e) {
+        // Audio blocked before user interaction
+      }
+    }
+
+    function triggerCatchyNotification(title, body) {
+      playCatchyChime();
+
+      // Show catchy in-app card
+      const banner = document.getElementById('catchyNotifBanner');
+      document.getElementById('catchyNotifTitle').textContent = title;
+      document.getElementById('catchyNotifBody').textContent = body;
+      banner.classList.remove('hidden');
+      clearTimeout(catchyBannerTimer);
+      catchyBannerTimer = setTimeout(() => banner.classList.add('hidden'), 7000);
+
+      // Also fire native browser/mobile notification if permitted
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body, dir: 'rtl', lang: 'ar' });
+        }
+      } catch (e) {
+        // Ignore in sandboxed contexts
+      }
+    }
+
+    function updateNotifPermissionUI() {
+      const label = document.getElementById('notifPermLabel');
+      if (!label) return;
+      if (!('Notification' in window)) {
+        label.textContent = 'تنبيهات داخل التطبيق مفعلة';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        label.textContent = 'إشعارات الجهاز مفعلة ✓';
+      } else if (Notification.permission === 'denied') {
+        label.textContent = 'الإشعارات محظورة بالمتصفح';
+      } else {
+        label.textContent = 'تفعيل إشعارات الجهاز';
+      }
+    }
+
+    function renderNotifSettings() {
+      const s = state.notifSettings || DEFAULT_STATE.notifSettings;
+      document.getElementById('postWorkTimeInput').value = s.postWorkTime || '16:00';
+      document.getElementById('bedTimeInput').value = s.bedTime || '22:30';
+      document.getElementById('notifSoundToggle').checked = s.soundEnabled !== false;
+      document.getElementById('sitReminderToggle').checked = s.sitReminderEnabled !== false;
+      updateNotifPermissionUI();
+    }
+
+    document.getElementById('closeCatchyNotifBtn').addEventListener('click', () => {
+      document.getElementById('catchyNotifBanner').classList.add('hidden');
+    });
+
+    document.getElementById('notifHeaderBtn').addEventListener('click', () => {
+      switchTab('rules');
+      const card = document.getElementById('notifSettingsCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('enableBrowserNotifBtn').addEventListener('click', () => {
+      if (!('Notification' in window)) {
+        triggerCatchyNotification('التنبيهات الداخلية جاهزة!', 'ستصلك الإشعارات الجذابة مباشرة داخل التطبيق مع صوت تنبيه لطيف.');
+        return;
+      }
+      try {
+        Notification.requestPermission().then((perm) => {
+          updateNotifPermissionUI();
+          if (perm === 'granted') {
+            triggerCatchyNotification('تم تفعيل إشعارات جهازك بنجاح!', 'ستصلك تنبيهات درع ما بعد العمل والنوم في مواعيدها.');
+          } else {
+            triggerCatchyNotification('التنبيهات الداخلية مفعلة', 'يمكنك استخدام التنبيهات الجذابة داخل التطبيق في أي وقت.');
+          }
+        });
+      } catch (e) {
+        triggerCatchyNotification('التنبيهات الداخلية مفعلة', 'ستصلك التنبيهات الجذابة مباشرة داخل التطبيق.');
+      }
+    });
+
+    document.getElementById('testCatchyNotifBtn').addEventListener('click', () => {
+      const pick = CATCHY_NOTIFICATIONS[Math.floor(Math.random() * CATCHY_NOTIFICATIONS.length)];
+      triggerCatchyNotification(pick.title, pick.body);
+    });
+
+    ['postWorkTimeInput', 'bedTimeInput', 'notifSoundToggle', 'sitReminderToggle'].forEach(id => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        if (!state.notifSettings) state.notifSettings = { ...DEFAULT_STATE.notifSettings };
+        if (id === 'postWorkTimeInput') state.notifSettings.postWorkTime = e.target.value;
+        if (id === 'bedTimeInput') state.notifSettings.bedTime = e.target.value;
+        if (id === 'notifSoundToggle') state.notifSettings.soundEnabled = e.target.checked;
+        if (id === 'sitReminderToggle') state.notifSettings.sitReminderEnabled = e.target.checked;
+        saveState();
+        showToast('تم تحديث إعدادات التنبيهات');
+      });
+    });
+
+    // Scheduled check every 30 seconds while app is open
+    let sitMinutesElapsed = 0;
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const today = getTodayStr();
+      const settings = state.notifSettings || DEFAULT_STATE.notifSettings;
+      if (!settings.lastFired) settings.lastFired = {};
+
+      if (hhmm === settings.postWorkTime && settings.lastFired.postWork !== today) {
+        settings.lastFired.postWork = today;
+        saveState();
+        triggerCatchyNotification(CATCHY_NOTIFICATIONS[0].title, CATCHY_NOTIFICATIONS[0].body);
+      }
+      if (hhmm === settings.bedTime && settings.lastFired.bedTime !== today) {
+        settings.lastFired.bedTime = today;
+        saveState();
+        triggerCatchyNotification(CATCHY_NOTIFICATIONS[2].title, CATCHY_NOTIFICATIONS[2].body);
+      }
+
+      if (settings.sitReminderEnabled) {
+        sitMinutesElapsed += 0.5;
+        const maxSit = (state.ruleTargets && state.ruleTargets.maxSitMins) ? state.ruleTargets.maxSitMins : 45;
+        if (sitMinutesElapsed >= maxSit) {
+          sitMinutesElapsed = 0;
+          triggerCatchyNotification(CATCHY_NOTIFICATIONS[1].title, CATCHY_NOTIFICATIONS[1].body);
+        }
+      }
+    }, 30000);
+
+    document.getElementById('toggleInstructionsBtn').addEventListener('click', () => {
+      const box = document.getElementById('instructionsBox');
+      const btn = document.getElementById('toggleInstructionsBtn');
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'عرض التعليمات' : 'إخفاء التعليمات';
+    });
+
+    // Personalized Weekly Schedule (Work 8:00 AM - 4:00 PM + Workouts + German Course + Free-Time Detailed Steps)
+    const WEEKLY_SCHEDULE = [
+      {
+        dayIndex: 6,
+        name: 'السبت',
+        type: 'workout',
+        title: 'تمرين (8:00 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'يوم تمرين مسائي (8:00 م) مع فراغ نهاري طويل حتى المساء — قسّم النهار لمهام محددة ولا تبقَ وحدك في الغرفة.',
+        blocks: [
+          { time: '09:00 ص – 12:30 م', label: 'فترة الصباح (فراغ نهاري)', kind: 'free', steps: 'استيقاظ هادئ، فطور مشبع، ثم إنجاز مشوار أو ترتيب الغرفة أو جلسة قراءة/مذاكرة ألماني 60 دقيقة في الصالة.' },
+          { time: '12:30 م – 04:00 م', label: 'فترة الظهر والعصر', kind: 'free', steps: 'غداء مع الأهل أو خروج لمقهى/زيارة، وتجنب الاستلقاء الطويل بالهاتف في الغرفة المغلقة.' },
+          { time: '04:00 م – 07:30 م', label: 'ما قبل التمرين (تحضير)', kind: 'free', steps: 'قيلولة قصيرة 20 دقيقة (اختياري بدون هاتف) أو مشروب طاقة طبيعي، تحضير حقيبة التمرين والخروج 7:15 م.' },
+          { time: '08:00 م – 10:30 م', label: 'التمرين + الرجوع للبيت', kind: 'busy', steps: 'تمرين 8:00 م ثم عودة للبيت (30–60 دقيقة) للوصول قرابة 10:00–10:30 م.' },
+          { time: '10:30 م – 11:30 م', label: 'نهاية اليوم والنوم', kind: 'shield', steps: 'دش دافئ، عشاء خفيف غني بالبروتين، وضع الهاتف للشحن في الصالة، والنوم مباشرة.' }
+        ]
+      },
+      {
+        dayIndex: 0,
+        name: 'الأحد',
+        type: 'german',
+        title: 'ألماني (5:30–9:30 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'يوم مزدحم: عمل (8–4) ثم كورس ألماني (5:30–9:30) والوصول 10:00–10:30 م. خطورته في الإرهاق الذهني عند العودة ليلاً.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'دوام العمل (احرص على شرب 1.5 لتر ماء وتناول وجبة غداء قبل 3:30 م حتى لا تنهار طاقتك).' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع + استراحة سريعة (فجوة حرجة)', kind: 'shield', steps: 'وصول البيت ~4:30 م: تغيير الملابس، غسل الوجه بالماء البارد، وجبة خفيفة سريعة، ثم التوجه فوراً للكورس.' },
+          { time: '05:30 م – 10:30 م', label: 'كورس الألماني + الرجوع', kind: 'busy', steps: 'كورس ألماني حتى 9:30 م ثم طريق العودة (30–60 دقيقة) لتصل 10:00–10:30 م.' },
+          { time: '10:30 م – 11:30 م', label: 'إغلاق اليوم (حماية الإرهاق الذهني)', kind: 'shield', steps: 'اترك الهاتف في الصالة فور دخولك، دش سريع، عشاء خفيف، والنوم خلال 30 دقيقة دون فتح أي شاشة.' }
+        ]
+      },
+      {
+        dayIndex: 1,
+        name: 'الاثنين',
+        type: 'workout',
+        title: 'تمرين (8:00 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'بعد العمل (4:00 م) لديك قرابة 3 ساعات قبل التمرين (8:00 م) — هذه أهم نافذة فراغ يجب ملؤها بخطة واضحة.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'اكتب قبل المغادرة بـ 10 دقائق ما ستفعله فور وصولك البيت (غداء + راحة بالصالة).' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع وكسر تعب العمل', kind: 'shield', steps: 'وصول البيت 4:30–5:00 م: ضع الهاتف في الصالة، تناول وجبة الغداء الأساسية واشرب ماءً كافياً.' },
+          { time: '05:00 م – 07:15 م', label: 'نافذة الفراغ قبل التمرين', kind: 'free', steps: 'قيلولة 20 دقيقة (أو جلوس مع الأهل)، ثم مراجعة سريعة للألماني 30 دقيقة في الصالة، وتجهيز شنطة الجيم والخروج 7:15 م.' },
+          { time: '08:00 م – 10:30 م', label: 'التمرين + الرجوع للبيت', kind: 'busy', steps: 'تمرين 8:00 م ثم العودة للبيت (30–60 دقيقة) للوصول 10:00–10:30 م.' },
+          { time: '10:30 م – 11:30 م', label: 'نهاية اليوم والنوم', kind: 'shield', steps: 'دش فاتر، عشاء خفيف، الهاتف خارج الغرفة، والنوم 7.5 ساعات.' }
+        ]
+      },
+      {
+        dayIndex: 2,
+        name: 'الثلاثاء',
+        type: 'workout',
+        title: 'تمرين (8:00 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'نفس نمط الاثنين: احذر الملل بين 5:00 م و7:15 م بعد العمل، واجعل الهاتف خارج الغرفة تماماً.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'أنهِ عملك وحدد نشاط الـ 5:00 م مسبقاً قبل أن تغادر المكتب.' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع + الغداء', kind: 'shield', steps: 'وصول 4:30–5:00 م: دش سريع لتغيير المزاج + غداء مشبع في مكان مفتوح.' },
+          { time: '05:00 م – 07:15 م', label: 'نافذة الفراغ قبل التمرين', kind: 'free', steps: 'قراءة 10 صفحات من كتاب، أو قضاء مشوار للبيت، أو محادثة صديق/أهل، ثم التحرك للتمرين 7:15 م.' },
+          { time: '08:00 م – 10:30 م', label: 'التمرين + الرجوع للبيت', kind: 'busy', steps: 'تمرين 8:00 م ثم طريق الرجوع (30–60 دقيقة).' },
+          { time: '10:30 م – 11:30 م', label: 'نهاية اليوم والنوم', kind: 'shield', steps: 'وجبة خفيفة، ترك الهاتف بالصالة، ونوم مبكر لاستعادة الطاقة.' }
+        ]
+      },
+      {
+        dayIndex: 3,
+        name: 'الأربعاء',
+        type: 'german',
+        title: 'ألماني (5:30–9:30 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'يوم كورس ألماني بعد العمل — وقت الفراغ قبل الكورس قصير، والخطر الحقيقي هو الاستسلام للتعب عند الرجوع 10:30 م.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'حافظ على وجبة خفيفة في العمل الساعة 2:30 م حتى لا تصل جائعاً ومندفعاً.' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع والتحرك للكورس', kind: 'shield', steps: 'استراحة سريعة في الصالة (غداء خفيف + ماء)، وتجنب فتح التواصل الاجتماعي، ثم الخروج للكورس 5:00 م.' },
+          { time: '05:30 م – 10:30 م', label: 'كورس الألماني + الرجوع', kind: 'busy', steps: '4 ساعات كورس حتى 9:30 م ثم طريق العودة (30–60 دقيقة).' },
+          { time: '10:30 م – 11:30 م', label: 'إغلاق اليوم (ممنوع السهر)', kind: 'shield', steps: 'دش دافئ، شحن الهاتف خارج الغرفة، والنوم فوراً لتعويض الإرهاق الذهني.' }
+        ]
+      },
+      {
+        dayIndex: 4,
+        name: 'الخميس',
+        type: 'free',
+        title: 'فراغ مسائي كامل',
+        homeTime: 'أخطر مساء في الأسبوع',
+        advice: 'بعد عمل 8–4، لا يوجد تمرين ولا كورس — إرهاق الأسبوع + فراغ المساء = أعلى احتمالية انتكاس. لا تبقَ في البيت وحدك مساءً.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'اتفق من الصباح مع صديق أو قريب على خروجة مسائية، أو خطط لمشوار واضح بعد 6:00 م.' },
+          { time: '04:00 م – 06:00 م', label: 'درع ما بعد العمل', kind: 'shield', steps: 'وصول 4:30–5:00 م: غداء مشبع، دش، وقيلولة 20 دقيقة أو جلوس مع الأهل بالصالة (الهاتف بعيد عنك).' },
+          { time: '06:00 م – 10:00 م', label: 'فراغ المساء الحرج (املاه خارج البيت)', kind: 'free', steps: 'اخرج للمشي 30 دقيقة، أو اجلس في مقهى/مع أصدقاء، أو اقضِ طلبات البيت — المهم ألا تنفرد بغرفة مغلقة.' },
+          { time: '10:00 م – 11:30 م', label: 'العودة والنوم', kind: 'shield', steps: 'عند العودة ليلاً، ضع الهاتف في الصالة، اشرب مشروباً دافئاً، ونم قبل منتصف الليل.' }
+        ]
+      },
+      {
+        dayIndex: 5,
+        name: 'الجمعة',
+        type: 'free',
+        title: 'عطلة كاملة',
+        homeTime: 'فراغ نهاري ومسائي',
+        advice: 'يوم بدون عمل أو التزامات ثابتة. قسمه لـ 3 فترات واضحة حتى لا تبتلعك الشاشة والوحدة.',
+        blocks: [
+          { time: '09:00 ص – 01:30 م', label: 'الفترة الصباحية وصلاة الجمعة', kind: 'free', steps: 'استيقاظ معتدل (بدون سهر الخميس)، فطور عائلي، الاستعداد مبكراً لصلاة الجمعة والمشي للمسجد.' },
+          { time: '01:30 م – 05:30 م', label: 'فترة الغداء والعصر', kind: 'free', steps: 'غداء مع العائلة، جلسة عائلية أو قيلولة قصيرة، ثم مشي أو مراجعة ألماني 45 دقيقة في مكان مفتوح.' },
+          { time: '05:30 م – 10:00 م', label: 'فترة المساء', kind: 'free', steps: 'خروجة مع أصدقاء أو زيارة عائلية أو مشاهدة مباراة/فيلم مع الآخرين في الصالة (ممنوع الخلوة بالهاتف).' },
+          { time: '10:00 م – 11:30 م', label: 'إغلاق اليوم والتهيئة للسبت', kind: 'shield', steps: 'تحضير أغراض التمرين لليوم التالي، إخراج الهاتف من الغرفة، والنوم في موعد ثابت.' }
+        ]
+      }
+    ];
+
+    let selectedScheduleDayIdx = new Date().getDay();
+
+    function renderSelectedDayTimeline(dayIdx) {
+      const plan = WEEKLY_SCHEDULE.find(d => d.dayIndex === dayIdx) || WEEKLY_SCHEDULE[0];
+      const titleEl = document.getElementById('selectedDayTimelineTitle');
+      const container = document.getElementById('dayTimelineSteps');
+      if (!titleEl || !container) return;
+
+      const isToday = dayIdx === new Date().getDay();
+      titleEl.textContent = `الخطوات المفصلة ليوم ${plan.name} ${isToday ? '(اليوم)' : ''}`;
+      container.innerHTML = '';
+
+      plan.blocks.forEach(b => {
+        const badgeStyle = b.kind === 'shield'
+          ? 'bg-rose-50 border-rose-200 text-rose-900'
+          : b.kind === 'free'
+          ? 'bg-amber-50 border-amber-200 text-amber-950'
+          : 'bg-slate-50 border-slate-200 text-slate-800';
+        const tagText = b.kind === 'shield' ? 'درع حماية' : b.kind === 'free' ? 'فراغ — خطة مطلوبة' : 'التزام ثابت';
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-xl border ${badgeStyle} space-y-1`;
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-xs">${b.label}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80">${tagText}</span>
+              <span class="text-xs font-bold" dir="ltr">${b.time}</span>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed opacity-90">${b.steps}</p>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderWeeklySchedule() {
+      const todayIdx = new Date().getDay();
+      const todayPlan = WEEKLY_SCHEDULE.find(d => d.dayIndex === todayIdx) || WEEKLY_SCHEDULE[0];
+
+      document.getElementById('todayScheduleBadge').textContent = `${todayPlan.name}: ${todayPlan.title}`;
+      document.getElementById('todayScheduleAdvice').innerHTML = `<strong>${todayPlan.homeTime}:</strong> ${todayPlan.advice}`;
+
+      const grid = document.getElementById('weeklyScheduleGrid');
+      grid.innerHTML = '';
+      WEEKLY_SCHEDULE.forEach(day => {
+        const isToday = day.dayIndex === todayIdx;
+        const isSelected = day.dayIndex === selectedScheduleDayIdx;
+        const typeColor = day.type === 'workout'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : day.type === 'german'
+          ? 'bg-indigo-50 border-indigo-200 text-indigo-900'
+          : 'bg-amber-50 border-amber-200 text-amber-900';
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.schedDay = day.dayIndex;
+        card.className = `p-2.5 rounded-xl border text-center transition cursor-pointer ${typeColor} ${isSelected ? 'ring-2 ring-teal-600 shadow-sm' : 'opacity-85 hover:opacity-100'}`;
+        card.innerHTML = `
+          <div class="font-extrabold">${day.name} ${isToday ? '(اليوم)' : ''}</div>
+          <div class="text-[11px] font-semibold mt-1">${day.title}</div>
+          <div class="text-[10px] opacity-75 mt-1">${day.homeTime}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      renderSelectedDayTimeline(selectedScheduleDayIdx);
+    }
+
+    document.getElementById('weeklyScheduleGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sched-day]');
+      if (!btn) return;
+      selectedScheduleDayIdx = Number(btn.dataset.schedDay);
+      renderWeeklySchedule();
+    });
+
+    // Daily Worship
+    function renderWorship() {
+      if (!state.worshipItems) state.worshipItems = JSON.parse(JSON.stringify(DEFAULT_STATE.worshipItems));
+      const list = document.getElementById('worshipList');
+      list.innerHTML = '';
+      let done = 0;
+      state.worshipItems.forEach((item, idx) => {
+        if (item.done) done++;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border ${item.done ? 'bg-sky-50/70 border-sky-200' : 'bg-slate-50 border-slate-200'}`;
+        row.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${item.done ? 'checked' : ''} data-worship-idx="${idx}" class="w-4 h-4 accent-sky-700 rounded" />
+            <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-800 font-semibold'}">${item.text}</span>
+          </label>
+          <button type="button" data-del-worship="${idx}" class="text-xs text-slate-400 hover:text-rose-600 px-2 py-1">حذف</button>
+        `;
+        list.appendChild(row);
+      });
+      const total = state.worshipItems.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('worshipProgressText').textContent = `${done} / ${total}`;
+      document.getElementById('worshipProgressBar').style.width = `${pct}%`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('worshipList').addEventListener('change', (e) => {
+      const idx = e.target.dataset.worshipIdx;
+      if (idx === undefined) return;
+      state.worshipItems[Number(idx)].done = e.target.checked;
+      saveState();
+      renderWorship();
+      renderProgressDashboard();
+    });
+
+    document.getElementById('worshipList').addEventListener('click', (e) => {
+      const idx = e.target.dataset.delWorship;
+      if (idx === undefined) return;
+      state.worshipItems.splice(Number(idx), 1);
+      saveState();
+      renderWorship();
+      renderProgressDashboard();
+    });
+
+    document.getElementById('addWorshipForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newWorshipInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.worshipItems) state.worshipItems = [];
+      state.worshipItems.push({ id: 'w_' + Date.now(), text: val, done: false });
+      input.value = '';
+      saveState();
+      renderWorship();
+      renderProgressDashboard();
+    });
+
+    document.getElementById('resetWorshipBtn').addEventListener('click', () => {
+      if (state.worshipItems) state.worshipItems.forEach(w => w.done = false);
+      saveState();
+      renderWorship();
+      renderProgressDashboard();
+      showToast('تم تصفير قسم الطاعة لليوم الجديد');
+    });
+
+    function renderAll() {
+      checkDailyRollover();
+      renderDashboard();
+      renderWeeklySchedule();
+      renderWorship();
+      renderProgressDashboard();
+      renderAlternatives();
+      renderGeneralActivities();
+      renderEnvironment();
+      renderRules();
+      renderNotifSettings();
+      renderLogs();
+    }
+
+    renderAll();
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
