@@ -95,6 +95,28 @@
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="tab-panel space-y-5">
+      <!-- Persuasive Quote & Explicit Instructions -->
+      <div class="bg-gradient-to-l from-slate-900 to-teal-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-bold text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full">تذكير يومي</span>
+            <p class="text-sm sm:text-base font-extrabold leading-relaxed text-white">
+              أنت لا تترك متعة حقيقية؛ أنت تستعيد تركيزك وطاقتك واحترامك لنفسك من عادة تسرق وقتك وتتركك أضعف بعد كل مرة.
+            </p>
+          </div>
+          <button id="toggleInstructionsBtn" type="button" class="shrink-0 text-xs text-teal-200 hover:text-white underline">إخفاء التعليمات</button>
+        </div>
+
+        <div id="instructionsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/15 text-xs text-slate-100">
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">1. ممنوع الخلوة بالهاتف:</strong> اشحن الهاتف في الصالة ليلاً وفور عودتك من العمل.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">2. أغلق ساعة الخطر بعد العمل:</strong> أول 60 دقيقة للدش والأكل والراحة في مكان مفتوح فقط.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">3. لا تفاوض الرغبة، أجّلها:</strong> اضغط زر الطوارئ، اخرج من الغرفة، واختر بديلاً لـ 15 دقيقة.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">4. اكسر الجلوس الطويل:</strong> تحرك دقيقتين كل 45 دقيقة؛ الملل والانفراد هما الوقود الأول.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">5. احمِ نومك:</strong> نم 7 إلى 8 ساعات ثابتة وأغلق الشاشات قبل النوم بنصف ساعة.</div>
+          <div class="bg-white/10 rounded-xl p-2.5"><strong class="text-amber-300">6. لا جلد ذات عند الزلة:</strong> سجّل المحفز الذي أوقعك، أغلق الثغرة فوراً، وأكمل مسارك.</div>
+        </div>
+      </div>
+
       <!-- Streak & Stats -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-2xl p-4 shadow-sm flex flex-col justify-between">
@@ -157,7 +179,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-extrabold text-slate-900 text-base">لوحة قياس التطور اليومي والأسبوعي</h2>
-            <p class="text-xs text-slate-500">تُجدَّد المهام اليومية (درع ما بعد العمل والقواعد) تلقائياً كل يوم جديد مع حفظ سجل تطورك</p>
+            <p class="text-xs text-slate-500">تُجدَّد المهام اليومية (درع ما بعد العمل، القواعد، والطاعة) تلقائياً كل يوم جديد مع حفظ سجل تطورك</p>
           </div>
           <div class="flex items-center gap-3">
             <div class="text-left">
@@ -171,19 +193,51 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <span class="font-semibold text-slate-700">إنجاز درع ما بعد العمل اليوم</span>
+            <span class="font-semibold text-slate-700">درع ما بعد العمل</span>
             <span id="dashPostWorkPct" class="font-extrabold text-teal-700">0%</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <span class="font-semibold text-slate-700">إنجاز القواعد والثوابت اليوم</span>
+            <span class="font-semibold text-slate-700">القواعد والثوابت</span>
             <span id="dashRulesPct" class="font-extrabold text-indigo-700">0%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <span class="font-semibold text-slate-700">الطاعة والعبادة</span>
+            <span id="dashWorshipPct" class="font-extrabold text-sky-700">0%</span>
           </div>
         </div>
 
         <div class="relative h-56 w-full">
           <canvas id="progressChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Personalized Weekly Schedule & Today's Plan -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+              <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">خطة اليوم حسب جدولك الأسبوعي</h2>
+              <p class="text-xs text-slate-500">محسوبة مع وقت الرجوع للبيت (من 30 إلى 60 دقيقة)</p>
+            </div>
+          </div>
+          <span id="todayScheduleBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700"></span>
+        </div>
+
+        <div id="todayScheduleAdvice" class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm text-indigo-950 leading-relaxed"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs" id="weeklyScheduleGrid"></div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="selectedDayTimelineTitle" class="font-extrabold text-slate-900 text-sm">الخطوات المفصلة لليوم وأوقات الفراغ</h3>
+            <span class="text-[11px] text-slate-500">اضغط على أي يوم في الجدول لعرض خطته بالساعة</span>
+          </div>
+          <div id="dayTimelineSteps" class="space-y-2"></div>
         </div>
       </div>
 
@@ -211,6 +265,36 @@
 
         <div id="postWorkList" class="space-y-2.5"></div>
       </div>
+
+      <!-- Daily Worship / Obedience Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">قسم الطاعة والعبادة اليومية</h2>
+              <p class="text-xs text-slate-500">الثبات على الطاعة يملأ القلب سكينة ويُضعف أثر المحفزات</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="worshipProgressText" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">0 / 6</span>
+            <button id="resetWorshipBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">تصفير لليوم الجديد</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="worshipProgressBar" class="h-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <form id="addWorshipForm" class="flex gap-2">
+          <input id="newWorshipInput" type="text" placeholder="أضف ورداً أو طاعة يومية (مثلاً: صدقة، صلة رحم...)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-600" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold transition">إضافة</button>
+        </form>
+
+        <div id="worshipList" class="space-y-2.5"></div>
+      </div>
     </section>
 
     <!-- TAB 2: SOS 15-MIN WAVE TIMER -->
@@ -223,7 +307,6 @@
 
         <h2 class="text-xl font-extrabold text-slate-900">أنت لست مضطراً للاستسلام الآن — أجّل القرار فقط</h2>
 
-        <!-- Breathing & Countdown -->
         <div class="py-4 flex flex-col items-center justify-center gap-4">
           <div id="breatheVisual" class="w-40 h-40 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-white flex flex-col items-center justify-center shadow-lg breathe-circle breathe-paused">
             <span id="timerDisplay" class="text-3xl font-extrabold tracking-wider" dir="ltr">15:00</span>
@@ -342,7 +425,6 @@
           </div>
         </div>
 
-        <!-- Core Constants Inputs -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
             <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
@@ -381,7 +463,6 @@
           </div>
         </div>
 
-        <!-- Daily Rules Checklist -->
         <form id="addRuleForm" class="flex gap-2">
           <input id="newRuleInput" type="text" placeholder="أضف قاعدة أو ثابتاً شخصياً جديداً..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">إضافة</button>
@@ -418,12 +499,12 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
             <label class="block text-xs font-bold text-slate-700">تنبيه درع ما بعد العمل</label>
             <input id="postWorkTimeInput" type="time" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
-            <p class="text-[11px] text-slate-500">ينبهك فور انتهاء دوامك</p>
+            <p class="text-[11px] text-slate-500">ينبهك فور انتهاء دوامك (4:00 م)</p>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
             <label class="block text-xs font-bold text-slate-700">تنبيه النوم وإخراج الهاتف</label>
             <input id="bedTimeInput" type="time" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold bg-white" />
-            <p class="text-[11px] text-slate-500">ينبهك قبل النوم بـ 30 دقيقة</p>
+            <p class="text-[11px] text-slate-500">ينبهك قبل النوم بـ 30 دقيقة (10:30 م)</p>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2">
             <label class="flex items-center justify-between cursor-pointer">
@@ -565,17 +646,25 @@
         maxSitMins: 45
       },
       notifSettings: {
-        postWorkTime: '17:30',
+        postWorkTime: '16:00',
         bedTime: '22:30',
         soundEnabled: true,
         sitReminderEnabled: true,
         lastFired: {}
       },
+      worshipItems: [
+        { id: 'w1', text: 'صلاة الفجر في وقتها', done: false },
+        { id: 'w2', text: 'الصلوات الخمس في أوقاتها (الظهر، العصر، المغرب، العشاء)', done: false },
+        { id: 'w3', text: 'أذكار الصباح والمساء', done: false },
+        { id: 'w4', text: 'ورد القرآن اليومي (ولو صفحة واحدة بتدبر)', done: false },
+        { id: 'w5', text: 'ركعتا الوتر والاستغفار قبل النوم', done: false },
+        { id: 'w6', text: 'غض البصر ومجاهدة النفس عند أي محفز', done: false }
+      ],
       rules: [
-        { id: 'r1', category: 'النوم', text: 'النوم 7 إلى 8 ساعات يومياً في موعد ثابت دون سهر عشوائي', done: false },
+        { id: 'r1', category: 'النوم', text: 'النوم 7.5 ساعات يومياً في موعد ثابت دون سهر عشوائي', done: false },
         { id: 'r2', category: 'النوم', text: 'إغلاق الشاشات قبل النوم بـ 30 دقيقة وترك الهاتف خارج الغرفة', done: false },
         { id: 'r3', category: 'الأكل', text: 'تناول وجبة مشبعة فور العودة من العمل وتجنب السكريات والمنبهات ليلاً', done: false },
-        { id: 'r4', category: 'الأكل', text: 'شرب الماء بانتظام طوال اليوم لمنع الخمول والجوع الكاذب', done: false },
+        { id: 'r4', category: 'الأكل', text: 'شرب 2.5 لتر ماء بانتظام طوال اليوم لمنع الخمول والجوع الكاذب', done: false },
         { id: 'r5', category: 'الجلوس', text: 'القيام والحركة لمدة دقيقتين كل 45 دقيقة من الجلوس المتواصل', done: false },
         { id: 'r6', category: 'الجلوس', text: 'ممنوع الجلوس وحيداً في غرفة مغلقة مع الهاتف أو اللابتوب — اجلس في الصالة', done: false }
       ],
@@ -596,9 +685,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
+      } catch (e) {}
     }
 
     let state = loadState();
@@ -613,8 +700,7 @@
     }
 
     function getTodayStr() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
+      return new Date().toISOString().slice(0, 10);
     }
 
     function formatArabicDate(date = new Date()) {
@@ -625,7 +711,6 @@
       }
     }
 
-    // Tabs
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(b => {
@@ -759,8 +844,13 @@
       const rDone = rList.filter(r => r.done).length;
       const rPct = rTotal > 0 ? Math.round((rDone / rTotal) * 100) : 0;
 
-      const overallPct = Math.round((pwPct + rPct) / 2);
-      return { pwPct, rPct, overallPct };
+      const wList = state.worshipItems || DEFAULT_STATE.worshipItems;
+      const wTotal = wList.length;
+      const wDone = wList.filter(w => w.done).length;
+      const wPct = wTotal > 0 ? Math.round((wDone / wTotal) * 100) : 0;
+
+      const overallPct = Math.round((pwPct + rPct + wPct) / 3);
+      return { pwPct, rPct, wPct, overallPct };
     }
 
     function syncTodayHistory() {
@@ -794,6 +884,7 @@
         };
         state.postWorkSteps.forEach(s => s.done = false);
         if (state.rules) state.rules.forEach(r => r.done = false);
+        if (state.worshipItems) state.worshipItems.forEach(w => w.done = false);
         state.activeDate = today;
         syncTodayHistory();
         saveState();
@@ -804,10 +895,11 @@
 
     function renderProgressDashboard() {
       syncTodayHistory();
-      const { pwPct, rPct, overallPct } = getDayMetrics();
+      const { pwPct, rPct, wPct, overallPct } = getDayMetrics();
       document.getElementById('todayOverallPct').textContent = overallPct + '%';
       document.getElementById('dashPostWorkPct').textContent = pwPct + '%';
       document.getElementById('dashRulesPct').textContent = rPct + '%';
+      document.getElementById('dashWorshipPct').textContent = wPct + '%';
 
       const labels = [];
       const values = [];
@@ -831,9 +923,7 @@
 
       const canvas = document.getElementById('progressChart');
       if (canvas && window.Chart) {
-        if (progressChartInstance) {
-          progressChartInstance.destroy();
-        }
+        if (progressChartInstance) progressChartInstance.destroy();
         progressChartInstance = new Chart(canvas, {
           type: 'bar',
           data: {
@@ -851,18 +941,10 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: (ctx) => `الالتزام: ${ctx.parsed.y}%`
-                }
-              }
+              tooltip: { callbacks: { label: (ctx) => `الالتزام: ${ctx.parsed.y}%` } }
             },
             scales: {
-              y: {
-                beginAtZero: true,
-                max: 100,
-                ticks: { callback: (v) => v + '%' }
-              }
+              y: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + '%' } }
             }
           }
         });
@@ -887,7 +969,6 @@
       });
     }
 
-    // Render Dashboard
     function renderDashboard() {
       document.getElementById('streakCount').textContent = state.streak;
       document.getElementById('bestStreakCount').textContent = state.bestStreak;
@@ -910,7 +991,6 @@
         statusText.textContent = state.streak > 0 ? 'استمر، أنت تبني مساراً جديداً' : 'ابدأ بتسجيل يومك الأول اليوم';
       }
 
-      // Post-work list
       const pwList = document.getElementById('postWorkList');
       pwList.innerHTML = '';
       let doneCount = 0;
@@ -952,6 +1032,7 @@
       state.postWorkSteps.forEach(s => s.done = false);
       saveState();
       renderDashboard();
+      renderProgressDashboard();
       showToast('تم تصفير خطوات ما بعد العمل لليوم الجديد');
     });
 
@@ -973,7 +1054,6 @@
       showToast('عاش! تم تسجيل يوم نظيف جديد');
     });
 
-    // Relapse Modal
     const relapseModal = document.getElementById('relapseModal');
     function openRelapseModal() {
       relapseModal.classList.remove('hidden');
@@ -1008,7 +1088,6 @@
       showToast('لا تستسلم للشعور بالذنب — أغلقت الثغرة وبدأت من جديد');
     });
 
-    // SOS Timer (15 minutes)
     let timerSeconds = 15 * 60;
     let timerInterval = null;
 
@@ -1072,7 +1151,6 @@
       showToast('بطل! أُضيف انتصار جديد إلى رصيدك');
     });
 
-    // HALT Advice
     const HALT_ADVICE = {
       hungry: 'توقف فوراً وتناول وجبة حقيقية أو فاكهة واشرب كوبين من الماء. الجوع يخفض ضبط النفس بشكل مباشر.',
       angry: 'الضغط النفسي يطلب تنفيساً سريعاً. اكتب ما يضايقك في ورقة، أو مارس 20 تمرين ضغط أو مشياً سريعاً لتفريغ التوتر.',
@@ -1089,17 +1167,13 @@
       box.classList.remove('hidden');
     });
 
-    // Alternatives
     function renderAlternatives() {
       const list = document.getElementById('altList');
       list.innerHTML = '';
       state.alternatives.forEach((alt, idx) => {
         const li = document.createElement('li');
         li.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold';
-        li.innerHTML = `
-          <span>${alt}</span>
-          <button type="button" data-del-alt="${idx}" class="text-slate-400 hover:text-rose-600" title="حذف">×</button>
-        `;
+        li.innerHTML = `<span>${alt}</span><button type="button" data-del-alt="${idx}" class="text-slate-400 hover:text-rose-600" title="حذف">×</button>`;
         list.appendChild(li);
       });
     }
@@ -1131,7 +1205,6 @@
       renderAlternatives();
     });
 
-    // Environment Checklist
     function renderEnvironment() {
       const list = document.getElementById('envList');
       list.innerHTML = '';
@@ -1179,7 +1252,6 @@
       renderEnvironment();
     });
 
-    // Logs
     function renderLogs() {
       const list = document.getElementById('logList');
       list.innerHTML = '';
@@ -1213,7 +1285,6 @@
       showToast('تم مسح السجل');
     });
 
-    // Rules & Constants
     function renderRules() {
       const targets = state.ruleTargets || DEFAULT_STATE.ruleTargets;
       document.getElementById('sleepHoursInput').value = targets.sleepHours;
@@ -1271,6 +1342,7 @@
       state.rules.splice(Number(idx), 1);
       saveState();
       renderRules();
+      renderProgressDashboard();
     });
 
     document.getElementById('addRuleForm').addEventListener('submit', (e) => {
@@ -1282,12 +1354,14 @@
       input.value = '';
       saveState();
       renderRules();
+      renderProgressDashboard();
     });
 
     document.getElementById('resetRulesBtn').addEventListener('click', () => {
       state.rules.forEach(r => r.done = false);
       saveState();
       renderRules();
+      renderProgressDashboard();
       showToast('تم تصفير التزام القواعد لليوم الجديد');
     });
 
@@ -1301,28 +1375,12 @@
       showToast('تم اختيار النشاط — ابدأ به الآن!');
     });
 
-    // Catchy Notifications Engine
     const CATCHY_NOTIFICATIONS = [
-      {
-        title: 'درع ما بعد العمل مفعّل الآن!',
-        body: 'أصعب 60 دقيقة بدأت — ضع الهاتف في الصالة فور دخولك، دش سريع ووجبة مشبعة تكسر موجة التعب.'
-      },
-      {
-        title: 'تنبيه التحرك — اكسر الملل!',
-        body: 'جلوسك الطويل يفتح باب الشاشة. قُم الآن دقيقتين، اشرب كوب ماء، وغيّر مكانك.'
-      },
-      {
-        title: 'حماية الغد تبدأ الليلة!',
-        body: 'نومك الكافي هو وقود إرادتك. أخرج الهاتف من غرفة النوم الآن وامنح دماغك راحة حقيقية.'
-      },
-      {
-        title: 'تذكير القوة: أنت تبني مساراً جديداً',
-        body: 'كل مرة تتجاهل فيها الرغبة لمدة 15 دقيقة، تضعف العادة القديمة وتقوى سيطرتك على يومك.'
-      },
-      {
-        title: 'فحص سريع: هل هو جوع أم تعب؟',
-        body: 'لا تخلط بين الإرهاق والرغبة. إذا كنت متعباً، كُل جيداً أو نم 20 دقيقة بدلاً من الشاشة.'
-      }
+      { title: 'درع ما بعد العمل مفعّل الآن!', body: 'انتهى الدوام — ضع الهاتف في الصالة فور دخولك، دش سريع ووجبة مشبعة تكسر موجة التعب.' },
+      { title: 'تنبيه التحرك — اكسر الملل!', body: 'جلوسك الطويل يفتح باب الشاشة. قُم الآن دقيقتين، اشرب كوب ماء، وغيّر مكانك.' },
+      { title: 'حماية الغد تبدأ الليلة!', body: 'نومك الكافي هو وقود إرادتك. أخرج الهاتف من غرفة النوم الآن وامنح دماغك راحة حقيقية.' },
+      { title: 'تذكير القوة: أنت تبني مساراً جديداً', body: 'كل مرة تتجاهل فيها الرغبة لمدة 15 دقيقة، تضعف العادة القديمة وتقوى سيطرتك على يومك.' },
+      { title: 'فحص سريع: هل هو جوع أم تعب؟', body: 'لا تخلط بين الإرهاق والرغبة. إذا كنت متعباً، كُل جيداً أو نم 20 دقيقة بدلاً من الشاشة.' }
     ];
 
     let catchyBannerTimer = null;
@@ -1347,14 +1405,11 @@
           osc.start(now + i * 0.09);
           osc.stop(now + i * 0.09 + 0.36);
         });
-      } catch (e) {
-        // Audio blocked before user interaction
-      }
+      } catch (e) {}
     }
 
     function triggerCatchyNotification(title, body) {
       playCatchyChime();
-
       const banner = document.getElementById('catchyNotifBanner');
       document.getElementById('catchyNotifTitle').textContent = title;
       document.getElementById('catchyNotifBody').textContent = body;
@@ -1366,9 +1421,7 @@
         if ('Notification' in window && Notification.permission === 'granted') {
           new Notification(title, { body, dir: 'rtl', lang: 'ar' });
         }
-      } catch (e) {
-        // Ignore in sandboxed contexts
-      }
+      } catch (e) {}
     }
 
     function updateNotifPermissionUI() {
@@ -1378,18 +1431,14 @@
         label.textContent = 'تنبيهات داخل التطبيق مفعلة';
         return;
       }
-      if (Notification.permission === 'granted') {
-        label.textContent = 'إشعارات الجهاز مفعلة ✓';
-      } else if (Notification.permission === 'denied') {
-        label.textContent = 'الإشعارات محظورة بالمتصفح';
-      } else {
-        label.textContent = 'تفعيل إشعارات الجهاز';
-      }
+      if (Notification.permission === 'granted') label.textContent = 'إشعارات الجهاز مفعلة ✓';
+      else if (Notification.permission === 'denied') label.textContent = 'الإشعارات محظورة بالمتصفح';
+      else label.textContent = 'تفعيل إشعارات الجهاز';
     }
 
     function renderNotifSettings() {
       const s = state.notifSettings || DEFAULT_STATE.notifSettings;
-      document.getElementById('postWorkTimeInput').value = s.postWorkTime || '17:30';
+      document.getElementById('postWorkTimeInput').value = s.postWorkTime || '16:00';
       document.getElementById('bedTimeInput').value = s.bedTime || '22:30';
       document.getElementById('notifSoundToggle').checked = s.soundEnabled !== false;
       document.getElementById('sitReminderToggle').checked = s.sitReminderEnabled !== false;
@@ -1471,20 +1520,52 @@
       }
     }, 30000);
 
-    function renderAll() {
-      checkDailyRollover();
-      renderDashboard();
-      renderProgressDashboard();
-      renderAlternatives();
-      renderGeneralActivities();
-      renderEnvironment();
-      renderRules();
-      renderNotifSettings();
-      renderLogs();
-    }
+    document.getElementById('toggleInstructionsBtn').addEventListener('click', () => {
+      const box = document.getElementById('instructionsBox');
+      const btn = document.getElementById('toggleInstructionsBtn');
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'عرض التعليمات' : 'إخفاء التعليمات';
+    });
 
-    renderAll();
-    updateTimerDisplay();
-  </script>
-</body>
-</html>
+    const WEEKLY_SCHEDULE = [
+      {
+        dayIndex: 6,
+        name: 'السبت',
+        type: 'workout',
+        title: 'تمرين (8:00 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'يوم تمرين مسائي (8:00 م) مع فراغ نهاري طويل حتى المساء — قسّم النهار لمهام محددة ولا تبقَ وحدك في الغرفة.',
+        blocks: [
+          { time: '09:00 ص – 12:30 م', label: 'فترة الصباح (فراغ نهاري)', kind: 'free', steps: 'استيقاظ هادئ، فطور مشبع، ثم إنجاز مشوار أو ترتيب الغرفة أو جلسة قراءة/مذاكرة ألماني 60 دقيقة في الصالة.' },
+          { time: '12:30 م – 04:00 م', label: 'فترة الظهر والعصر', kind: 'free', steps: 'غداء مع الأهل أو خروج لمقهى/زيارة، وتجنب الاستلقاء الطويل بالهاتف في الغرفة المغلقة.' },
+          { time: '04:00 م – 07:30 م', label: 'ما قبل التمرين (تحضير)', kind: 'free', steps: 'قيلولة قصيرة 20 دقيقة (اختياري بدون هاتف) أو مشروب طاقة طبيعي، تحضير حقيبة التمرين والخروج 7:15 م.' },
+          { time: '08:00 م – 10:30 م', label: 'التمرين + الرجوع للبيت', kind: 'busy', steps: 'تمرين 8:00 م ثم عودة للبيت (30–60 دقيقة) للوصول قرابة 10:00–10:30 م.' },
+          { time: '10:30 م – 11:30 م', label: 'نهاية اليوم والنوم', kind: 'shield', steps: 'دش دافئ، عشاء خفيف غني بالبروتين، وضع الهاتف للشحن في الصالة، والنوم مباشرة.' }
+        ]
+      },
+      {
+        dayIndex: 0,
+        name: 'الأحد',
+        type: 'german',
+        title: 'ألماني (5:30–9:30 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'يوم مزدحم: عمل (8–4) ثم كورس ألماني (5:30–9:30) والوصول 10:00–10:30 م. خطورته في الإرهاق الذهني عند العودة ليلاً.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'دوام العمل (احرص على شرب 1.5 لتر ماء وتناول وجبة غداء قبل 3:30 م حتى لا تنهار طاقتك).' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع + استراحة سريعة (فجوة حرجة)', kind: 'shield', steps: 'وصول البيت ~4:30 م: تغيير الملابس، غسل الوجه بالماء البارد، وجبة خفيفة سريعة، ثم التوجه فوراً للكورس.' },
+          { time: '05:30 م – 10:30 م', label: 'كورس الألماني + الرجوع', kind: 'busy', steps: 'كورس ألماني حتى 9:30 م ثم طريق العودة (30–60 دقيقة) لتصل 10:00–10:30 م.' },
+          { time: '10:30 م – 11:30 م', label: 'إغلاق اليوم (حماية الإرهاق الذهني)', kind: 'shield', steps: 'اترك الهاتف في الصالة فور دخولك، دش سريع، عشاء خفيف، والنوم خلال 30 دقيقة دون فتح أي شاشة.' }
+        ]
+      },
+      {
+        dayIndex: 1,
+        name: 'الاثنين',
+        type: 'workout',
+        title: 'تمرين (8:00 م)',
+        homeTime: 'وصول ~10:00–10:30 م',
+        advice: 'بعد العمل (4:00 م) لديك قرابة 3 ساعات قبل التمرين (8:00 م) — هذه أهم نافذة فراغ يجب ملؤها بخطة واضحة.',
+        blocks: [
+          { time: '08:00 ص – 04:00 م', label: 'العمل الرسمي', kind: 'busy', steps: 'اكتب قبل المغادرة بـ 10 دقائق ما ستفعله فور وصولك البيت (غداء + راحة بالصالة).' },
+          { time: '04:00 م – 05:00 م', label: 'الرجوع وكسر تعب العمل', kind: 'shield', steps: 'وصول البيت 4:30–5:00 م: ضع الهاتف في الصالة، تناول وجبة الغداء الأساسية واشرب ماءً كافياً.' },
+          { time: '05:00 م – 07:15 م', label: 'نافذة الفراغ قبل التمرين', kind: 'free', steps: 'قيلولة 20 دقيقة (أو جلوس مع الأهل)، ثم مراجعة سريعة للألماني 30 دقيقة في الصالة، وتجهيز شنطة الجيم والخروج 7:15 م.' },
+          { time: '08:00
